@@ -1,6 +1,5 @@
 import type { ComponentType } from 'react';
 import { CookieConsent } from './components/CookieConsent';
-import { CursorGlow } from './components/Fx';
 import { WhatsAppFab } from './components/Blocks';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -25,7 +24,6 @@ export function App({ page }: { page: PageId }) {
       <Footer page={page} />
       <WhatsAppFab />
       <CookieConsent />
-      <CursorGlow />
     </>
   );
 }

@@ -13,8 +13,7 @@ src/produtos.tsx         lista de produtos (fotos em public/img/produtos/<id>.we
 src/seo.ts               title, description, canonical, Open Graph, Twitter Card, GEO e JSON-LD (Schema.org)
 src/styles.css           design tokens (@theme), vidro, efeitos e animações
 src/pages/               Home, Produtos, Sobre, Política de privacidade
-src/components/          cabeçalho, rodapé, formulário, cards 3D, banner LGPD, mapa com consentimento
-src/fx/liquid.ts         shader WebGL do hero (carregado sob demanda)
+src/components/          cabeçalho, rodapé, formulário, cartões, animações (Motion.tsx), banner LGPD, mapa com consentimento
 public/                  imagens e fontes (Inter, hospedada no próprio site)
 scripts/build.mjs        build: bundle + CSS + pré-renderização + sitemap/robots → dist/
 backend/                 API opcional + painel admin (Node 22.13+, SQLite)
@@ -69,9 +68,9 @@ O servidor só entrega páginas `.html`, `robots.txt`, `sitemap.xml` e as pastas
 
 - HTML semântico (header/nav/main/footer), link "Pular para o conteúdo", foco visível, menus operáveis por teclado (Tab/Escape),
   formulário com `label`, `aria-invalid` e mensagens ligadas por `aria-describedby`. Contraste ≥ 6:1 em todos os textos.
-- `prefers-reduced-motion` desliga revelações, shader, inclinação 3D e brilho do cursor.
-- Animações só com `transform`/`opacity`; efeitos de cursor via variáveis CSS em `requestAnimationFrame` (sem re-render do React).
-  O shader roda em meia resolução e pausa fora da tela ou com a aba oculta.
+- Animações (todas desligadas com `prefers-reduced-motion`): títulos que sobem palavra por palavra, faixa de texto que corre com a
+  rolagem, etapas em cartões empilhados, cabeçalho que some ao descer, botão do WhatsApp que some perto do contato e
+  microinterações no formulário (campo com erro treme, botão carregando → ✓). Só `transform`/`opacity`, sem loops infinitos.
 - LGPD: sem cookies próprios nem rastreadores; o mapa do Google só carrega com consentimento (guardado no `localStorage`).
   Fontes hospedadas no próprio site (sem Google Fonts). Política em `privacidade.html`.
 

@@ -6,18 +6,18 @@ import { Icon } from './Icon';
 
 export function Social({ className = '' }: { className?: string }) {
   const itens = [
-    { href: SITE.instagram, label: 'Instagram da Duleo Vidros', icon: 'instagram' as const },
-    { href: SITE.facebook, label: 'Facebook da Duleo Vidros', icon: 'facebook' as const },
-    { href: waLink(), label: 'WhatsApp da Duleo Vidros', icon: 'whatsapp' as const },
-    { href: mapsBusca, label: 'Como chegar (Google Maps)', icon: 'mapPin' as const },
+    { href: SITE.instagram, label: 'Instagram da Duleo Vidros', icon: 'instagram' as const, cor: 'social-ig' },
+    { href: SITE.facebook, label: 'Facebook da Duleo Vidros', icon: 'facebook' as const, cor: 'social-fb' },
+    { href: waLink(), label: 'WhatsApp da Duleo Vidros', icon: 'whatsapp' as const, cor: 'social-wa' },
+    { href: mapsBusca, label: 'Como chegar (Google Maps)', icon: 'pin' as const, cor: 'social-mp' },
   ];
   return (
     <ul className={`flex gap-2 ${className}`}>
       {itens.map((i) => (
         <li key={i.icon}>
           <a href={i.href} target="_blank" rel="noopener noreferrer" aria-label={`${i.label} (abre em nova aba)`}
-            className="glass grid size-11 place-items-center rounded-full text-silver transition-[color,translate] duration-300 hover:-translate-y-0.5 hover:text-brand-300">
-            <Icon name={i.icon} size={20} />
+            className={`${i.cor} grid size-11 place-items-center rounded-full shadow-[0_6px_16px_-6px_rgb(0_0_0/.6)] transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 active:scale-95`}>
+            <Icon name={i.icon} size={i.icon === 'whatsapp' ? 22 : 20} />
           </a>
         </li>
       ))}

@@ -1,6 +1,6 @@
 import { SITE, enderecoCompleto, waLink } from '../config';
 import { PRODUTOS } from '../produtos';
-import { CtaBand, FeatureCard, PageBanner, SectionHead } from '../components/Blocks';
+import { CtaBand, PageBanner, SectionHead, delay } from '../components/Blocks';
 import { ProductGrid } from '../components/ProductCard';
 import { abrirPreferencias } from '../lib/consent';
 
@@ -8,43 +8,60 @@ export function Produtos() {
   return (
     <>
       <PageBanner eyebrow="Produtos" titulo="Esquadrias, vidros e fachadas sob medida">
-        Escolha o produto e peça seu orçamento. Linha, cor e modelo a gente combina com você pelo WhatsApp.
+        Oito linhas de produtos, todas fabricadas por nós. Toque em um produto para pedir o orçamento já com ele escolhido.
       </PageBanner>
       <section aria-label="Lista de produtos" className="container-x pb-8">
         <ProductGrid itens={PRODUTOS} page="produtos" />
       </section>
-      <CtaBand page="produtos" titulo="Precisa desta solução?" />
+      <CtaBand page="produtos" titulo="Não achou o que procura?" texto="Fazemos projetos especiais. Conte o que você precisa e indicamos a melhor solução." />
     </>
   );
 }
+
+const NUMEROS = [
+  { valor: SITE.fundacao, rotulo: 'ano em que começamos a fabricar' },
+  { valor: String(PRODUTOS.length), rotulo: 'linhas de produtos sob medida' },
+  { valor: '100%', rotulo: 'fabricação e instalação próprias' },
+];
 
 export function Sobre() {
   return (
     <>
       <PageBanner eyebrow="Sobre nós" titulo="Da produção à instalação">
-        A Duleo Vidros é uma vidraçaria de Curitiba e região com fabricação própria desde {SITE.fundacao}.
+        Vidraçaria e fábrica de esquadrias de alumínio em {SITE.regiao}.
       </PageBanner>
-      <section aria-labelledby="historia-titulo" className="container-x grid gap-10 pb-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <SectionHead id="historia-titulo" eyebrow="Como trabalhamos" titulo="Todas as etapas com a mesma equipe" />
-        <div data-reveal className="space-y-5 text-pretty text-lg leading-relaxed text-mist">
-          <p>
-            Produzimos esquadrias de alumínio, vidros temperados, guarda-corpos e coberturas sob medida, cuidando de todas as etapas:
-            medição, fabricação, instalação e pós-venda.
-          </p>
-          <p>
-            Fabricar em casa nos dá controle sobre a qualidade e o prazo. Você fala com quem mede, produz e instala, e o suporte continua depois da entrega.
-          </p>
+      <section aria-labelledby="historia-titulo" className="container-x grid gap-12 pb-24 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div>
+          <SectionHead id="historia-titulo" eyebrow="Nossa história" titulo="Fabricar em casa muda o resultado" className="mb-6" />
+          <div data-reveal style={delay(160)} className="space-y-5 text-pretty text-lg leading-relaxed text-mist">
+            <p>
+              Desde {SITE.fundacao} produzimos esquadrias de alumínio, vidros temperados, guarda-corpos e fachadas sob medida, cuidando de todas
+              as etapas: medição, fabricação, instalação e pós-venda.
+            </p>
+            <p>
+              Ter a fábrica e a equipe de instalação na mesma empresa nos dá controle sobre a qualidade e o prazo. Você fala com quem mede, produz
+              e instala, e o suporte continua depois da entrega.
+            </p>
+          </div>
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-white/[0.08] pt-8">
+            {NUMEROS.map((n, i) => (
+              <div key={n.rotulo} data-reveal style={delay(220 + i * 90)}>
+                <dt className="sr-only">{n.rotulo}</dt>
+                <dd className="font-display text-3xl font-semibold text-snow sm:text-4xl">{n.valor}</dd>
+                <dd className="mt-1 text-xs leading-snug text-mist sm:text-sm">{n.rotulo}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+        <figure data-reveal style={delay(120)} className="overflow-hidden rounded-[2rem] border border-white/[0.08] p-2">
+          <picture>
+            <source srcSet="img/hero.webp" type="image/webp" />
+            <img src="img/hero.jpg" alt="Fachada em vidro com esquadrias de alumínio instalada pela Duleo Vidros" width={720} height={1280}
+              loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-[1.6rem] object-cover" />
+          </picture>
+        </figure>
       </section>
-      <section aria-label="Diferenciais" className="container-x pb-8">
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <FeatureCard icon="ruler" titulo="Medição no local" i={0}>Sem custo para orçar.</FeatureCard>
-          <FeatureCard icon="factory" titulo="Fabricação própria" i={1}>Qualidade e prazo sob controle.</FeatureCard>
-          <FeatureCard icon="wrench" titulo="Instalação" i={2}>Equipe treinada, obra limpa.</FeatureCard>
-          <FeatureCard icon="shield" titulo="Garantia" i={3}>Suporte depois da entrega.</FeatureCard>
-        </ul>
-      </section>
-      <CtaBand page="sobre" titulo="Vamos conversar sobre o seu projeto?" />
+      <CtaBand page="sobre" titulo="Vamos conversar sobre o seu projeto?" texto="A medição no local é sem custo e o orçamento sem compromisso." />
     </>
   );
 }

@@ -9,6 +9,14 @@ type Status = { tipo: 'ok' | 'erro' | 'enviando'; texto: string } | null;
 
 const VAZIO: Campos = { nome: '', telefone: '', email: '', assunto: '', mensagem: '' };
 
+/** Reinicia uma animação CSS de uso único (tremor do campo, destaque do formulário). */
+const animar = (el: Element | null | undefined, classe: string) => {
+  if (!el) return;
+  el.classList.remove(classe);
+  void (el as HTMLElement).offsetWidth;
+  el.classList.add(classe);
+};
+
 /** (41) 99999-9999 enquanto digita. */
 const mascaraTelefone = (v: string) => {
   const d = v.replace(/\D/g, '').slice(0, 11);
@@ -44,6 +52,7 @@ export function QuoteForm() {
       const nome = porId((e as CustomEvent<string>).detail);
       if (!nome) return;
       setC((v) => ({ ...v, assunto: nome }));
+      window.setTimeout(() => animar(formRef.current, 'form-destaque'), 500);
       window.setTimeout(() => formRef.current?.querySelector<HTMLInputElement>('input[name=nome]')?.focus({ preventScroll: true }), 650);
     };
     window.addEventListener(EVENTO_PRODUTO, onEscolha);
@@ -56,12 +65,19 @@ export function QuoteForm() {
     if (erros[name as keyof Campos]) setErros((er) => ({ ...er, [name]: undefined }));
   };
 
+  // Depois do sucesso, o botão mostra o ✓ por alguns segundos e volta ao normal.
+  const timer = useRef(0);
+  const voltarAoNormal = () => { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setStatus(null), 6000); };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const err = validar(c);
     setErros(err);
     const primeiro = Object.keys(err)[0];
+    // Depois do React redesenhar os campos (senão a classe da animação some na atualização).
+    requestAnimationFrame(() => Object.keys(err).forEach((k) => animar(form.querySelector(`[name=${k}]`), 'campo-erro')));
     if (primeiro) {
       form.querySelector<HTMLElement>(`[name=${primeiro}]`)?.focus();
       setStatus({ tipo: 'erro', texto: 'Confira os campos destacados.' });
@@ -84,6 +100,7 @@ export function QuoteForm() {
       if (janela) janela.opener = null; else location.href = waLink(texto);
       setStatus({ tipo: 'ok', texto: 'Abrimos o WhatsApp com o seu pedido. É só tocar em enviar.' });
       setC(VAZIO);
+      voltarAoNormal();
       return;
     }
 
@@ -102,12 +119,13 @@ export function QuoteForm() {
       if (!r.ok) throw new Error(data.erro || 'Não foi possível enviar. Tente novamente.');
       setStatus({ tipo: 'ok', texto: 'Pedido enviado! Um atendente entrará em contato em breve.' });
       setC(VAZIO);
+      voltarAoNormal();
     } catch (er) {
       setStatus({ tipo: 'erro', texto: er instanceof Error ? er.message : 'Não foi possível enviar.' });
     }
   }
 
-  const campo = 'w-full rounded-xl border bg-ink-950/60 px-4 py-3 text-snow placeholder:text-mist/60 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-4 focus:ring-brand-500/20';
+  const campo = 'w-full rounded-xl border bg-ink-950/60 px-4 py-3 text-snow placeholder:text-mist/60 transition duration-200 focus:outline-none focus:ring-4 focus:ring-brand-500/20';
   const borda = (k: keyof Campos) => (erros[k] ? 'border-red-400/70 focus:border-red-400' : 'border-white/10 focus:border-brand-400');
   const ajuda = (k: keyof Campos) => erros[k] && <p id={id(`${k}-erro`)} className="mt-1.5 text-sm text-red-300">{erros[k]}</p>;
   const aria = (k: keyof Campos) => ({ 'aria-invalid': !!erros[k] || undefined, 'aria-describedby': erros[k] ? id(`${k}-erro`) : undefined });
@@ -118,7 +136,7 @@ export function QuoteForm() {
       <div>
         <h3 id={id('titulo')} className="font-display text-2xl font-semibold text-snow">Peça seu orçamento</h3>
         <p className="mt-2 text-sm leading-relaxed text-mist">
-          Deixe seus dados e o produto de interesse. Um atendente entra em contato para combinar medidas, linha, cor e modelo.
+          Leva menos de um minuto. Um atendente retorna para agendar a medição.
         </p>
       </div>
 
@@ -165,10 +183,12 @@ export function QuoteForm() {
         {status?.texto}
       </p>
 
-      <button type="submit" disabled={status?.tipo === 'enviando'}
-        className="liquid-btn relative inline-flex min-h-13 w-full items-center justify-center rounded-full bg-brand-500 px-6 font-semibold text-brand-950 [--blob:var(--color-brand-300)] disabled:cursor-not-allowed disabled:opacity-60">
-        <span className="liquid-blob" aria-hidden="true" />
-        Solicitar contato
+      <button type="submit" disabled={status?.tipo === 'enviando'} aria-busy={status?.tipo === 'enviando' || undefined}
+        className={`btn relative inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full px-6 font-semibold text-brand-950 transition-colors duration-300 disabled:cursor-wait ${
+          status?.tipo === 'ok' ? 'bg-brand-300' : 'btn-primario bg-brand-500 hover:bg-brand-400'}`}>
+        {status?.tipo === 'enviando' ? <><span className="spinner" aria-hidden="true" /> Enviando…</>
+          : status?.tipo === 'ok' ? <><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="check-desenha" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Pronto</>
+          : 'Solicitar contato'}
       </button>
       <p className="text-xs leading-relaxed text-mist">
         Usamos seus dados só para responder a este pedido. Veja a <a href={HREF.privacidade} className="text-brand-300 underline underline-offset-4">política de privacidade</a>.
