@@ -34,7 +34,7 @@ export function SectionHead({ eyebrow, titulo, id, children, className = 'mb-12'
 export function CtaBand({ page, titulo, texto }: { page: PageId; titulo: string; texto: string }) {
   return (
     <section aria-label="Pedir orçamento" className="container-x py-20 sm:py-24">
-      <div data-reveal className="relative overflow-hidden rounded-2xl bg-white/[0.025] border border-white/[0.08] px-6 py-14 sm:px-12 sm:py-16">
+      <div data-reveal className="glass relative overflow-hidden rounded-2xl px-6 py-14 sm:px-12 sm:py-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <SplitTitle partes={[titulo]} className="text-balance font-display text-3xl font-semibold tracking-tight text-snow sm:text-5xl" />

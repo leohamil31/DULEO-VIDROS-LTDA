@@ -38,12 +38,21 @@
   @media (width >= 112rem) { width: min(100% - 6rem, 104rem); } }
 
 /* Vidro: superfície translúcida + borda com gradiente sutil (máscara) + brilho interno. */
+/* Vidro fosco: translúcido, desfoca as luzes do fundo, borda clara no alto (onde a luz "bate"). */
 @utility glass {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 60%);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgb(255 255 255 / 0.07);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 24px 60px -30px rgb(0 0 0 / 0.75);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.025) 55%, rgb(255 255 255 / 0.04));
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.11);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(255 255 255 / 0.03), 0 24px 60px -30px rgb(0 0 0 / 0.8);
+}
+/* Vidro mais denso, para cartões que se sobrepõem (etapas empilhadas). */
+@utility glass-forte {
+  background: linear-gradient(160deg, rgb(28 48 38 / 0.82), rgb(12 24 18 / 0.78));
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 -20px 50px -30px rgb(0 0 0 / 0.9);
 }
 
 @utility anim-rise { animation: var(--animate-rise); }
@@ -55,13 +64,6 @@
     font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip;
   }
   /* Fundo orgânico fixo (estático: custo zero por quadro). */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(60rem 40rem at 85% -10%, rgb(79 165 121 / 0.12), transparent 60%),
-      radial-gradient(50rem 40rem at -10% 40%, rgb(79 165 121 / 0.06), transparent 60%),
-      radial-gradient(40rem 30rem at 70% 110%, rgb(98 187 142 / 0.07), transparent 60%);
-  }
   ::selection { background: rgb(98 187 142 / 0.35); color: var(--color-snow); }
   :focus-visible { outline: 2px solid var(--color-brand-300); outline-offset: 3px; border-radius: 0.5rem; }
   button { cursor: pointer; }
@@ -135,6 +137,19 @@
     content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-wa); pointer-events: none;
     animation: ring 2.6s var(--ease-out-expo) 1.5s 3 both;
   }
+
+  /* ---------- Fundo para o vidro: luzes verdes desfocadas, fixas ---------- */
+  .fundo-vidro { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--color-ink-900); }
+  .luz { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.9; will-change: transform; }
+  .luz-1 { width: 60vmax; height: 60vmax; left: -18vmax; top: -12vmax; background: radial-gradient(circle, #35a06c, transparent 65%); animation: deriva-1 38s ease-in-out infinite alternate; }
+  .luz-2 { width: 50vmax; height: 50vmax; right: -16vmax; top: 22vh; background: radial-gradient(circle, #1f7f6a, transparent 65%); animation: deriva-2 46s ease-in-out infinite alternate; }
+  .luz-3 { width: 44vmax; height: 44vmax; left: 18vw; bottom: -20vmax; background: radial-gradient(circle, #4fa579, transparent 65%); opacity: 0.7; animation: deriva-3 52s ease-in-out infinite alternate; }
+  .luz-4 { width: 26vmax; height: 26vmax; right: 12vw; top: -6vmax; background: radial-gradient(circle, #93dbb4, transparent 65%); opacity: 0.4; animation: deriva-2 34s ease-in-out infinite alternate-reverse; }
+  /* linhas muito sutis, como os montantes de uma fachada de vidro: dão textura para o desfoque */
+  .fundo-grade { position: absolute; inset: 0; opacity: 0.35;
+    background-image: linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    background-size: 120px 100%, 100% 160px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); }
 
   /* ---------- Barra de progresso da leitura (CSS puro, onde o navegador suporta) ---------- */
   .scroll-progresso { display: none; }
@@ -233,6 +248,9 @@
 @keyframes treme { 0%, 100% { translate: 0; } 20% { translate: -6px; } 40% { translate: 5px; } 60% { translate: -3px; } 80% { translate: 2px; } }
 @keyframes destaque { 0% { box-shadow: 0 0 0 0 rgb(98 187 142 / 0.55); } 100% { box-shadow: 0 0 0 18px rgb(98 187 142 / 0); } }
 @keyframes gira { to { rotate: 360deg; } }
+@keyframes deriva-1 { to { transform: translate3d(14vw, 10vh, 0) scale(1.1); } }
+@keyframes deriva-2 { to { transform: translate3d(-12vw, 14vh, 0) scale(0.92); } }
+@keyframes deriva-3 { to { transform: translate3d(10vw, -12vh, 0) scale(1.08); } }
 @keyframes desenha { to { stroke-dashoffset: 0; } }
 @keyframes ring { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
 

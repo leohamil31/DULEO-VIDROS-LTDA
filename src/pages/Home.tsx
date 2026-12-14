@@ -66,7 +66,7 @@ function ComoTrabalhamos() {
       <ol className="grid gap-5">
         {ETAPAS.map((e, i) => (
           <li key={e.titulo} className="stack-card" style={{ '--i': i } as CSSProperties}>
-            <div className="rounded-3xl border border-white/[0.08] bg-ink-700 p-7 shadow-[0_-20px_50px_-30px_rgb(0_0_0/.9)] sm:p-9">
+            <div className="glass-forte rounded-2xl p-7 sm:p-9">
               <div className="flex items-center justify-between gap-4">
                 <IconTile name={e.icon} />
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-mist">Etapa {i + 1} de {ETAPAS.length}</span>
@@ -99,7 +99,7 @@ function PorQueAluminio() {
     <section aria-labelledby="beneficios-titulo" className="relative py-24 sm:py-32">
       <div className="container-x relative">
         <SectionHead id="beneficios-titulo" eyebrow="Alumínio e vidro" titulo="Bonito no projeto, tranquilo no dia a dia" />
-        <ul className="grid border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="glass grid rounded-2xl px-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-2">
           {BENEFICIOS.map((b, i) => (
             <li key={b.titulo} data-reveal style={delay(i * 90)}
               className="group border-b border-white/[0.08] py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">

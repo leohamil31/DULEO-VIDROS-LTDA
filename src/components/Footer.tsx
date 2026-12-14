@@ -27,7 +27,7 @@ export function Social({ className = '' }: { className?: string }) {
 
 export function Footer({ page }: { page: PageId }) {
   return (
-    <footer className="relative border-t border-white/[0.06] bg-ink-950/80">
+    <footer className="glass relative rounded-none border-x-0 border-b-0">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:py-16">
         <div className="space-y-4">
           <Logo />
