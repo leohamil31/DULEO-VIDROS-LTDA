@@ -1,5 +1,5 @@
 /**
- * Abertura ao entrar no site: o logo aparece com um reflexo de vidro, o nome sobe letra a letra
+ * Abertura ao entrar no site: a logo da empresa aparece grande, com um brilho verde; o nome sobe letra a letra
  * e a cortina sobe revelando a página (~1,5 s). Aparece sempre que alguém chega ao site; ao navegar
  * entre páginas internas, public/intro.js marca <html data-intro="skip">. É só CSS: some sozinha mesmo
  * sem JS e não bloqueia cliques. Com "reduzir movimento" vira um esmaecimento simples, sem deslocamentos.
@@ -11,7 +11,7 @@ export function Intro() {
     <div className="intro" aria-hidden="true">
       <div className="intro-conteudo">
         <span className="intro-logo">
-          <img src="img/logo-mark.png" alt="" width={104} height={74} />
+          <img src="img/logo-mark.png" alt="" width={260} height={185} fetchPriority="high" />
         </span>
         <p className="intro-nome">
           <b>{letras('DULEO', 260)}</b>
