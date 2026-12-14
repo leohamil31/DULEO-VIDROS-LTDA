@@ -34,28 +34,6 @@ export function SplitTitle({ as: Tag = 'h2', partes, className = '', id, aoCarre
   );
 }
 
-/**
- * Faixa com os nomes dos produtos correndo em loop contínuo (duas cópias lado a lado, desliza 50%).
- * Antes ela só andava com a rolagem: parada, no celular, parecia um texto gigante cortado.
- * Decorativa (os produtos estão na lista logo abaixo). Pausa no hover; com "reduzir movimento" fica parada.
- */
-export function Marquee({ itens }: { itens: string[] }) {
-  const faixa = (copia: number) => (
-    <div className="marquee-faixa">
-      {itens.map((t, i) => (
-        <span key={`${copia}-${i}`} className="marquee-item">
-          {i % 2 ? <b>{t}</b> : t}<span className="marquee-ponto" />
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee-trilho">{faixa(0)}{faixa(1)}</div>
-    </div>
-  );
-}
-
 /** Número que conta de 0 até o valor quando aparece na tela. O HTML já vem com o valor final (SEO e sem JS). */
 export function CountUp({ valor, sufixo = '', duracao = 1400 }: { valor: number; sufixo?: string; duracao?: number }) {
   const ref = useRef<HTMLSpanElement>(null);

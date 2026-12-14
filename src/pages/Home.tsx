@@ -3,9 +3,9 @@ import { SITE, enderecoCompleto, waLink } from '../config';
 import { PRODUTOS } from '../produtos';
 import { Eyebrow, SectionHead, delay } from '../components/Blocks';
 import { Button } from '../components/Button';
-import { Icon, type IconName } from '../components/Icon';
+import { Icon, IconTile, type IconName } from '../components/Icon';
 import { MapEmbed } from '../components/MapEmbed';
-import { CountUp, Marquee, SplitTitle, useParallax } from '../components/Motion';
+import { CountUp, SplitTitle, useParallax } from '../components/Motion';
 import { ProductGrid } from '../components/ProductCard';
 import { QuoteForm } from '../components/QuoteForm';
 import { HREF } from '../lib/routes';
@@ -24,7 +24,6 @@ function Hero() {
       </div>
       {/* Foto e escurecimento somem juntos em direção à base: sem degrau entre o topo e a próxima seção. */}
       <div className="hero-fade absolute inset-0 -z-10 bg-linear-to-r from-ink-950 via-ink-950/80 to-ink-950/30" aria-hidden="true" />
-      <div className="hero-reflexo absolute inset-0 -z-10" aria-hidden="true" />
 
       <div className="container-x">
         <div className="max-w-3xl 3xl:max-w-5xl">
@@ -92,7 +91,7 @@ function ComoTrabalhamos() {
           <li key={e.titulo} className="stack-card" style={{ '--i': i } as CSSProperties}>
             <div className="rounded-3xl border border-white/[0.08] bg-ink-700 p-7 shadow-[0_-20px_50px_-30px_rgb(0_0_0/.9)] sm:p-9">
               <div className="flex items-center justify-between gap-4">
-                <span className="grid size-12 place-items-center rounded-2xl bg-brand-500/15 text-brand-300 ring-1 ring-brand-400/20"><Icon name={e.icon} size={22} /></span>
+                <IconTile name={e.icon} />
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-mist">Etapa {i + 1} de {ETAPAS.length}</span>
               </div>
               <h3 className="mt-6 font-display text-2xl font-semibold text-snow sm:text-3xl">{e.titulo}</h3>
@@ -121,14 +120,13 @@ const APLICACOES: { icon: IconName; titulo: string }[] = [
 function PorQueAluminio() {
   return (
     <section aria-labelledby="beneficios-titulo" className="relative py-24 sm:py-32">
-      <div className="aurora pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="container-x relative">
         <SectionHead id="beneficios-titulo" eyebrow="Alumínio e vidro" titulo="Bonito no projeto, tranquilo no dia a dia" />
         <ul className="grid border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
           {BENEFICIOS.map((b, i) => (
             <li key={b.titulo} data-reveal style={delay(i * 90)}
               className="group border-b border-white/[0.08] py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0">
-              <Icon name={b.icon} size={24} className="text-brand-300 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1" />
+              <IconTile name={b.icon} className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-1" />
               <h3 className="mt-5 font-display text-lg font-semibold text-snow">{b.titulo}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-mist">{b.texto}</p>
             </li>
@@ -138,7 +136,7 @@ function PorQueAluminio() {
           <p className="shrink-0 text-sm font-semibold uppercase tracking-[0.18em] text-brand-400">Onde aplicamos</p>
           <ul className="flex flex-wrap gap-2.5">
             {APLICACOES.map((a) => (
-              <li key={a.titulo} className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-2 text-sm text-silver">
+              <li key={a.titulo} className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.03] px-4 py-2 text-sm text-silver">
                 <Icon name={a.icon} size={16} className="text-brand-300" />{a.titulo}
               </li>
             ))}
@@ -150,8 +148,7 @@ function PorQueAluminio() {
 }
 
 function Contato() {
-  const info = 'flex gap-3';
-  const ico = 'mt-0.5 shrink-0 text-brand-400';
+  const info = 'flex items-start gap-3.5';
   return (
     <section id="contato" aria-labelledby="contato-titulo" className="container-x grid gap-10 py-24 sm:py-32 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
       <div className="space-y-8">
@@ -163,12 +160,12 @@ function Contato() {
           </p>
         </div>
         <ul data-reveal style={delay(240)} className="space-y-4 text-silver">
-          <li className={info}><Icon name="mapPin" size={20} className={ico} /><span><b className="block text-sm text-snow">Endereço</b>{enderecoCompleto}</span></li>
-          <li className={info}><Icon name="phone" size={20} className={ico} /><span><b className="block text-sm text-snow">Telefone / WhatsApp</b>
+          <li className={info}><IconTile name="mapPin" tamanho="sm" /><span><b className="block text-sm text-snow">Endereço</b>{enderecoCompleto}</span></li>
+          <li className={info}><IconTile name="phone" tamanho="sm" /><span><b className="block text-sm text-snow">Telefone / WhatsApp</b>
             <a href={`tel:+${SITE.whatsapp}`} className="hover:text-snow">{SITE.telefoneExibicao}</a></span></li>
-          {SITE.email && <li className={info}><Icon name="mail" size={20} className={ico} /><span><b className="block text-sm text-snow">E-mail</b>
+          {SITE.email && <li className={info}><IconTile name="mail" tamanho="sm" /><span><b className="block text-sm text-snow">E-mail</b>
             <a href={`mailto:${SITE.email}`} className="hover:text-snow">{SITE.email}</a></span></li>}
-          <li className={info}><Icon name="clock" size={20} className={ico} /><span><b className="block text-sm text-snow">Atendimento</b>
+          <li className={info}><IconTile name="clock" tamanho="sm" /><span><b className="block text-sm text-snow">Atendimento</b>
             {SITE.horario.map((h) => <span key={h.dias} className="block">{h.dias}: {h.horas}</span>)}</span></li>
         </ul>
         <div data-reveal style={delay(300)}>
@@ -190,9 +187,8 @@ export function Home() {
     <>
       <Hero />
       <Numeros />
-      <section id="produtos" aria-labelledby="produtos-titulo" className="pb-24 pt-6 sm:pb-32 sm:pt-10">
-        <Marquee itens={PRODUTOS.map((p) => p.nome)} />
-        <div className="container-x mt-12 sm:mt-16">
+      <section id="produtos" aria-labelledby="produtos-titulo" className="pb-24 pt-20 sm:pb-32 sm:pt-28">
+        <div className="container-x">
           <SectionHead id="produtos-titulo" eyebrow="Produtos" titulo="O que fabricamos e instalamos">
             Escolha o produto para pedir o orçamento. Linha, cor e modelo a gente combina com você.
           </SectionHead>

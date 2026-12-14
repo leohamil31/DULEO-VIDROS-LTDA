@@ -139,7 +139,7 @@ export function Privacidade() {
             (chave <code>duleo_consent</code>), para não perguntar de novo a cada visita. Você pode mudar essa escolha quando quiser:
           </p>
           <p>
-            <button type="button" onClick={abrirPreferencias} className="rounded-full border border-brand-400/40 px-4 py-2 text-sm font-semibold text-brand-300 hover:bg-brand-500/10">
+            <button type="button" onClick={abrirPreferencias} className="ripple rounded-xl border border-brand-400/40 px-4 py-2 text-sm font-semibold text-brand-300 hover:bg-brand-500/10">
               Abrir preferências de cookies
             </button>
           </p>

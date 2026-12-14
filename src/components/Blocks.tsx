@@ -34,7 +34,7 @@ export function SectionHead({ eyebrow, titulo, id, children, className = 'mb-12'
 export function CtaBand({ page, titulo, texto }: { page: PageId; titulo: string; texto: string }) {
   return (
     <section aria-label="Pedir orçamento" className="container-x py-20 sm:py-24">
-      <div data-reveal className="aurora relative overflow-hidden rounded-[2rem] border border-white/[0.08] px-6 py-14 sm:px-12 sm:py-16">
+      <div data-reveal className="relative overflow-hidden rounded-2xl bg-white/[0.025] border border-white/[0.08] px-6 py-14 sm:px-12 sm:py-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <SplitTitle partes={[titulo]} className="text-balance font-display text-3xl font-semibold tracking-tight text-snow sm:text-5xl" />
@@ -50,7 +50,6 @@ export function CtaBand({ page, titulo, texto }: { page: PageId; titulo: string;
 export function PageBanner({ eyebrow, titulo, children }: { eyebrow: string; titulo: string; children?: ReactNode }) {
   return (
     <section className="hero-intro relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
-      <div className="aurora pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
       <div className="container-x relative">
         <div className="anim-rise [animation-delay:var(--intro,0s)]"><Eyebrow>{eyebrow}</Eyebrow></div>
         <SplitTitle as="h1" aoCarregar atraso={80} partes={[titulo]}
@@ -81,7 +80,7 @@ export function WhatsAppFab() {
   }, []);
   return (
     <a ref={ref} href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)"
-      className="wa-fab fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-wa text-white shadow-[0_12px_30px_-8px_rgb(37_211_102/.55)] sm:bottom-6 sm:right-6">
+      className="wa-fab fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-2xl bg-wa text-white shadow-[0_12px_30px_-8px_rgb(37_211_102/.55)] sm:bottom-6 sm:right-6">
       <Icon name="whatsapp" size={30} />
     </a>
   );

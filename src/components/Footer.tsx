@@ -16,7 +16,7 @@ export function Social({ className = '' }: { className?: string }) {
       {itens.map((i) => (
         <li key={i.icon}>
           <a href={i.href} target="_blank" rel="noopener noreferrer" aria-label={`${i.label} (abre em nova aba)`}
-            className={`${i.cor} grid size-11 place-items-center rounded-full shadow-[0_6px_16px_-6px_rgb(0_0_0/.6)] transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 active:scale-95`}>
+            className={`${i.cor} grid size-11 place-items-center rounded-xl shadow-[0_6px_16px_-6px_rgb(0_0_0/.6)] transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 active:scale-95`}>
             <Icon name={i.icon} size={i.icon === 'whatsapp' ? 22 : 20} />
           </a>
         </li>

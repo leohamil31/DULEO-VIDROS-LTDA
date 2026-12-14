@@ -24,7 +24,7 @@ export function CookieConsent() {
       className="glass anim-rise fixed inset-x-4 bottom-4 z-[60] rounded-2xl p-5 outline-none sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-md"
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-500/15 text-brand-300"><Icon name="cookie" size={18} /></span>
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-500/15 text-brand-300"><Icon name="cookie" size={18} /></span>
         <div>
           <h2 id="cookies-titulo" className="font-display text-base font-semibold text-snow">Sua privacidade</h2>
           <p className="mt-1 text-sm leading-relaxed text-silver">
@@ -35,11 +35,11 @@ export function CookieConsent() {
       </div>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
         <button type="button" onClick={() => salvarConsentimento(false)}
-          className="min-h-11 rounded-full border border-white/15 px-5 text-sm font-semibold text-snow hover:bg-white/5">
+          className="min-h-11 ripple rounded-xl border border-white/15 px-5 text-sm font-semibold text-snow hover:bg-white/5">
           Somente essenciais
         </button>
         <button type="button" onClick={() => salvarConsentimento(true)}
-          className="min-h-11 rounded-full bg-brand-500 px-5 text-sm font-semibold text-brand-950 hover:bg-brand-400">
+          className="min-h-11 ripple rounded-xl bg-brand-500 px-5 text-sm font-semibold text-brand-950 hover:bg-brand-400">
           Aceitar todos
         </button>
       </div>

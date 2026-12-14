@@ -16,7 +16,7 @@ const VARIANTES = {
 export function Button({ children, variante = 'primario', tamanho = 'md', className = '', ...rest }: Props) {
   const size = tamanho === 'lg' ? 'min-h-14 px-8 text-base' : 'min-h-12 px-6 text-[0.95rem]';
   return (
-    <a className={`btn inline-flex items-center justify-center gap-2.5 rounded-full font-semibold ${size} ${VARIANTES[variante]} ${className}`} {...rest}>
+    <a className={`btn inline-flex items-center justify-center gap-2.5 ripple rounded-xl font-semibold ${size} ${VARIANTES[variante]} ${className}`} {...rest}>
       {children}
     </a>
   );

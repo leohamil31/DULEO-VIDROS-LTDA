@@ -34,10 +34,13 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS | 'whatsapp' | 'facebook' | 'pin';
 
-type Props = SVGProps<SVGSVGElement> & { name: IconName; size?: number };
+type Props = SVGProps<SVGSVGElement> & { name: IconName; size?: number; duo?: boolean };
 
-export function Icon({ name, size = 20, ...rest }: Props) {
-  const common = { width: size, height: size, 'aria-hidden': true, focusable: false, ...rest } as const;
+// Ícones cujo 1º traço não é uma forma fechada: o preenchimento suave ficaria estranho.
+const SEM_DUO = new Set<IconName>(['waves', 'arrowRight', 'arrowUpRight', 'chevronDown', 'menu', 'x', 'check', 'sparkle', 'external']);
+
+export function Icon({ name, size = 20, duo = false, className = '', ...rest }: Props) {
+  const common = { width: size, height: size, 'aria-hidden': true, focusable: false, className, ...rest } as const;
   if (name === 'whatsapp') {
     return (
       <svg viewBox="0 0 32 32" fill="currentColor" {...common}>
@@ -61,8 +64,19 @@ export function Icon({ name, size = 20, ...rest }: Props) {
     );
   }
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" {...common}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" {...common}
+      className={`${className}${duo && !SEM_DUO.has(name) ? ' ico-duo' : ''}`}>
       {PATHS[name]}
     </svg>
+  );
+}
+
+/** Ícone em destaque: quadro de cantos arredondados, fundo verde suave e ícone duotone. */
+export function IconTile({ name, tamanho = 'md', className = '' }: { name: IconName; tamanho?: 'sm' | 'md'; className?: string }) {
+  const box = tamanho === 'sm' ? 'size-10 rounded-lg' : 'size-12 rounded-xl';
+  return (
+    <span className={`ico-tile grid shrink-0 place-items-center text-brand-300 ${box} ${className}`}>
+      <Icon name={name} size={tamanho === 'sm' ? 19 : 23} duo />
+    </span>
   );
 }

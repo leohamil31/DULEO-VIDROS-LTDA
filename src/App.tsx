@@ -4,7 +4,7 @@ import { WhatsAppFab } from './components/Blocks';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Intro } from './components/Intro';
-import { useAncorasLimpas, useRevealOnScroll } from './lib/motion';
+import { useAncorasLimpas, useOndaAoClicar, useRevealOnScroll } from './lib/motion';
 import type { PageId } from './lib/routes';
 import { Home } from './pages/Home';
 import { Privacidade, Produtos, Sobre } from './pages/Inner';
@@ -14,6 +14,7 @@ const PAGINAS: Record<PageId, ComponentType> = { home: Home, produtos: Produtos,
 export function App({ page }: { page: PageId }) {
   useRevealOnScroll();
   useAncorasLimpas();
+  useOndaAoClicar();
   const Pagina = PAGINAS[page];
   return (
     <>

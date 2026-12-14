@@ -67,7 +67,7 @@ export function Header({ page }: { page: PageId }) {
   };
 
   const atual = (p: PageId) => (page === p ? 'page' : undefined);
-  const linkCls = 'relative rounded-full px-3.5 py-2 text-[0.92rem] font-medium text-silver transition-colors hover:text-snow aria-[current=page]:text-brand-300';
+  const linkCls = 'relative rounded-lg px-3.5 py-2 text-[0.92rem] font-medium text-silver transition-colors hover:text-snow aria-[current=page]:text-brand-300';
 
   return (
     <header
@@ -94,7 +94,7 @@ export function Header({ page }: { page: PageId }) {
         <button
           ref={burgerRef}
           type="button"
-          className="grid size-11 place-items-center rounded-full text-snow transition-colors hover:bg-white/5 lg:hidden"
+          className="grid size-11 place-items-center rounded-xl text-snow transition-colors hover:bg-white/5 lg:hidden"
           aria-expanded={menuAberto}
           aria-controls="menu-movel"
           aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
@@ -119,7 +119,7 @@ export function Header({ page }: { page: PageId }) {
             </a>
           ))}
           <a href={contatoHref(page)} onClick={() => setMenuAberto(false)} style={{ animationDelay: '200ms' }}
-            className="btn btn-primario anim-rise mt-6 inline-flex min-h-13 items-center justify-center rounded-full bg-brand-500 px-6 font-semibold text-brand-950">
+            className="btn btn-primario anim-rise mt-6 inline-flex min-h-13 items-center justify-center ripple rounded-xl bg-brand-500 px-6 font-semibold text-brand-950">
             Pedir orçamento
           </a>
         </nav>
