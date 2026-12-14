@@ -151,6 +151,7 @@ export function head(page: PageId, assets: { css: string; js: string; preload: s
     '<link rel="apple-touch-icon" href="img/apple-touch-icon.png">',
     ...assets.preload.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff" crossorigin>`),
     ...(page === 'home' ? ['<link rel="preload" href="img/hero.webp" as="image" type="image/webp" fetchpriority="high">'] : []),
+    '<script src="intro.js"></script>',
     `<link rel="stylesheet" href="${assets.css}">`,
     `<script type="module" src="${assets.js}"></script>`,
     `<script type="application/ld+json">${json(jsonLd(page))}</script>`,

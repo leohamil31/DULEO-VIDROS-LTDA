@@ -49,13 +49,13 @@ export function CtaBand({ page, titulo, texto }: { page: PageId; titulo: string;
 
 export function PageBanner({ eyebrow, titulo, children }: { eyebrow: string; titulo: string; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
+    <section className="hero-intro relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
       <div className="aurora pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
       <div className="container-x relative">
-        <div className="anim-rise"><Eyebrow>{eyebrow}</Eyebrow></div>
+        <div className="anim-rise [animation-delay:var(--intro,0s)]"><Eyebrow>{eyebrow}</Eyebrow></div>
         <SplitTitle as="h1" aoCarregar atraso={80} partes={[titulo]}
           className="max-w-3xl text-balance font-display text-4xl font-semibold tracking-tight text-snow sm:text-6xl" />
-        {children && <p className="anim-rise mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist [animation-delay:350ms]">{children}</p>}
+        {children && <p className="anim-rise mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-mist [animation-delay:calc(var(--intro,0s)+350ms)]">{children}</p>}
       </div>
     </section>
   );

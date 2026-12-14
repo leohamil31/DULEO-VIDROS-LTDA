@@ -306,7 +306,7 @@ server.requestTimeout = 30_000;
 server.headersTimeout = 15_000;
 
 if (!fs.existsSync(path.join(SITE_DIR, 'index.html'))) {
-  console.warn('ATENÇÃO: dist/ não encontrado. Rode "npm run build" na raiz do projeto antes de iniciar o servidor.');
+  console.warn('ATENÇÃO: dist/ não encontrado. Rode "npm run build:servidor" na raiz do projeto antes de iniciar o servidor.');
 }
 
 server.listen(PORT, () => {

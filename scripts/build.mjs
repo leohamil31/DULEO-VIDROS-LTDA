@@ -16,6 +16,17 @@ const require = createRequire(import.meta.url);
 const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
 const t0 = performance.now();
 
+// --api: site servido pelo backend Node (formulário grava no banco). Sem ele: site estático (formulário → WhatsApp).
+const API = process.argv.includes('--api');
+// URL pública: SITE_URL > domínio de produção da Vercel > padrão do config.ts (GitHub Pages).
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const SITE_URL = process.env.SITE_URL || (vercel ? `https://${vercel}/` : '');
+const DEFINE = {
+  'process.env.NODE_ENV': '"production"',
+  __API__: JSON.stringify(API),
+  __SITE_URL__: JSON.stringify(SITE_URL && !SITE_URL.endsWith('/') ? `${SITE_URL}/` : SITE_URL),
+};
+
 await rm(DIST, { recursive: true, force: true });
 await rm(TMP, { recursive: true, force: true });
 await mkdir(path.join(DIST, 'assets'), { recursive: true });
@@ -28,7 +39,7 @@ const client = await esbuild.build({
   entryPoints: { app: path.join(SRC, 'entry-client.tsx') },
   bundle: true, splitting: true, format: 'esm', minify: true, target: ['es2020', 'safari15'],
   outdir: path.join(DIST, 'assets'), entryNames: '[name]-[hash]', chunkNames: 'chunk-[hash]',
-  jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'none', metafile: true,
+  jsx: 'automatic', define: DEFINE, legalComments: 'none', metafile: true,
 });
 const jsOut = Object.entries(client.metafile.outputs).find(([, o]) => o.entryPoint?.endsWith('entry-client.tsx'))[0];
 const jsFile = path.relative(DIST, path.resolve(ROOT, jsOut)).split(path.sep).join('/');
@@ -65,7 +76,7 @@ await writeFile(path.join(DIST, cssFile), css);
 await esbuild.build({
   entryPoints: [path.join(SRC, 'entry-server.tsx')], bundle: true, platform: 'node', format: 'esm',
   outfile: path.join(TMP, 'server.mjs'), jsx: 'automatic', packages: 'external',
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: DEFINE,
 });
 const ssr = await import(pathToFileURL(path.join(TMP, 'server.mjs')).href);
 const assets = { css: cssFile, js: jsFile, preload: ['fonts/inter-400.woff', 'fonts/inter-display-600.woff'] };
@@ -93,6 +104,7 @@ await writeFile(path.join(DIST, '.nojekyll'), '');
 
 await rm(TMP, { recursive: true, force: true });
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
+console.log(`modo: ${API ? 'servidor Node (API)' : 'estático (WhatsApp)'} · url: ${SITE_URL || 'padrão do config.ts'}`);
 console.log(`dist/ pronto em ${Math.round(performance.now() - t0)} ms`);
 for (const [f, o] of Object.entries(client.metafile.outputs)) console.log(`  ${path.basename(f).padEnd(28)} ${kb(o.bytes)}`);
 console.log(`  ${path.basename(cssFile).padEnd(28)} ${kb(Buffer.byteLength(css))}`);

@@ -5,7 +5,7 @@ import { Eyebrow, SectionHead, delay } from '../components/Blocks';
 import { Button } from '../components/Button';
 import { Icon, type IconName } from '../components/Icon';
 import { MapEmbed } from '../components/MapEmbed';
-import { SidewaysText, SplitTitle, useParallax } from '../components/Motion';
+import { CountUp, Marquee, SplitTitle, useParallax } from '../components/Motion';
 import { ProductGrid } from '../components/ProductCard';
 import { QuoteForm } from '../components/QuoteForm';
 import { HREF } from '../lib/routes';
@@ -13,31 +13,57 @@ import { HREF } from '../lib/routes';
 function Hero() {
   const foto = useParallax<HTMLDivElement>(0.16);
   return (
-    <section aria-labelledby="hero-titulo" className="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 sm:items-center sm:pb-24">
-      <div ref={foto} className="absolute inset-0 -z-20 will-change-transform" aria-hidden="true">
+    <section aria-labelledby="hero-titulo" className="hero-intro relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 sm:items-center sm:pb-24">
+      <div className="hero-fade absolute inset-0 -z-20" aria-hidden="true">
+        <div ref={foto} className="size-full will-change-transform">
         <picture>
           <source srcSet="img/hero.webp" type="image/webp" />
           <img src="img/hero.jpg" alt="" width={720} height={1280} fetchPriority="high" decoding="async" className="hero-foto size-full object-cover object-[center_40%] opacity-55" />
         </picture>
+        </div>
       </div>
-      <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink-950 via-ink-950/80 to-ink-950/30" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-ink-900 to-transparent" aria-hidden="true" />
+      {/* Foto e escurecimento somem juntos em direção à base: sem degrau entre o topo e a próxima seção. */}
+      <div className="hero-fade absolute inset-0 -z-10 bg-linear-to-r from-ink-950 via-ink-950/80 to-ink-950/30" aria-hidden="true" />
+      <div className="hero-reflexo absolute inset-0 -z-10" aria-hidden="true" />
 
       <div className="container-x">
         <div className="max-w-3xl 3xl:max-w-5xl">
-          <div className="anim-rise"><Eyebrow>Desde {SITE.fundacao} · Curitiba e região</Eyebrow></div>
+          <div className="anim-rise [animation-delay:var(--intro,0s)]"><Eyebrow>Desde {SITE.fundacao} · Curitiba e região</Eyebrow></div>
           <SplitTitle as="h1" id="hero-titulo" aoCarregar atraso={120}
             partes={['Especialistas em vidros e ', { destaque: 'esquadrias de alumínio' }]}
             className="text-balance font-display text-[2.3rem] font-semibold leading-[1.06] tracking-tight text-snow sm:text-6xl lg:text-7xl 3xl:text-8xl" />
-          <p className="anim-rise mt-6 max-w-xl text-pretty text-lg leading-relaxed text-silver [animation-delay:520ms]">
+          <p className="anim-rise mt-6 max-w-xl text-pretty text-lg leading-relaxed text-silver [animation-delay:calc(var(--intro,0s)+520ms)]">
             Sofisticação que transparece, durabilidade que permanece. Fabricamos, instalamos e damos garantia em tudo o que entregamos.
           </p>
-          <div className="anim-rise mt-9 flex flex-col gap-3 [animation-delay:620ms] sm:flex-row">
+          <div className="anim-rise mt-9 flex flex-col gap-3 [animation-delay:calc(var(--intro,0s)+620ms)] sm:flex-row">
             <Button href="#contato" tamanho="lg">Pedir orçamento</Button>
             <Button href="#produtos" variante="vidro" tamanho="lg">Ver produtos</Button>
           </div>
         </div>
       </div>
+    </section>
+  );
+}
+
+const ANOS = new Date().getFullYear() - Number(SITE.fundacao);
+
+/** Faixa de números logo abaixo do topo; os valores contam ao aparecer. */
+function Numeros() {
+  const itens = [
+    { valor: ANOS, sufixo: '', rotulo: 'anos fabricando sob medida' },
+    { valor: PRODUTOS.length, sufixo: '', rotulo: 'linhas de produtos' },
+    { valor: 100, sufixo: '%', rotulo: 'fabricação própria' },
+  ];
+  return (
+    <section aria-label="A Duleo em números" className="container-x relative z-10 -mt-8 sm:-mt-12">
+      <ul className="glass grid grid-cols-3 divide-x divide-white/[0.08] rounded-3xl py-5 sm:py-7">
+        {itens.map((n, i) => (
+          <li key={n.rotulo} data-reveal style={delay(i * 110)} className="px-2 text-center sm:px-6">
+            <p className="font-display text-3xl font-semibold tracking-tight text-snow sm:text-5xl"><CountUp valor={n.valor} sufixo={n.sufixo} /></p>
+            <p className="mt-1 text-[0.72rem] leading-snug text-mist sm:text-sm">{n.rotulo}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -163,11 +189,10 @@ export function Home() {
   return (
     <>
       <Hero />
-      <section id="produtos" aria-labelledby="produtos-titulo" className="pb-24 pt-10 sm:pb-32 sm:pt-16">
-        <SidewaysText>
-          {PRODUTOS.map((p, i) => <span key={p.id}>{i % 2 ? <b>{p.nome}</b> : p.nome}{' · '}</span>)}
-        </SidewaysText>
-        <div className="container-x mt-10">
+      <Numeros />
+      <section id="produtos" aria-labelledby="produtos-titulo" className="pb-24 pt-6 sm:pb-32 sm:pt-10">
+        <Marquee itens={PRODUTOS.map((p) => p.nome)} />
+        <div className="container-x mt-12 sm:mt-16">
           <SectionHead id="produtos-titulo" eyebrow="Produtos" titulo="O que fabricamos e instalamos">
             Escolha o produto para pedir o orçamento. Linha, cor e modelo a gente combina com você.
           </SectionHead>

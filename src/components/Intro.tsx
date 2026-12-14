@@ -1,0 +1,24 @@
+/**
+ * Abertura ao entrar no site: o logo aparece com um reflexo de vidro, o nome sobe letra a letra
+ * e a cortina sobe revelando a página (~1,5 s). Só na primeira página da visita: o arquivo
+ * public/intro.js marca <html data-intro="skip"> nas próximas. É só CSS: some sozinha mesmo sem JS,
+ * não bloqueia cliques e não aparece com "reduzir movimento".
+ */
+export function Intro() {
+  const letras = (t: string, base: number) =>
+    [...t].map((c, i) => <span key={i} style={{ animationDelay: `${base + i * 40}ms` }}>{c}</span>);
+  return (
+    <div className="intro" aria-hidden="true">
+      <div className="intro-conteudo">
+        <span className="intro-logo">
+          <img src="img/logo-mark.png" alt="" width={104} height={74} />
+        </span>
+        <p className="intro-nome">
+          <b>{letras('DULEO', 260)}</b>
+          <span className="intro-nome-2">{letras('VIDROS', 460)}</span>
+        </p>
+        <span className="intro-linha" />
+      </div>
+    </div>
+  );
+}

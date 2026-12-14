@@ -16,7 +16,7 @@ export function ProductCard({ p, page, index }: { p: Produto; page: PageId; inde
         aria-label={`${p.nome}: pedir orçamento`}
         className="card-lift group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.025] p-2"
       >
-        <div className="relative aspect-[3/2] overflow-hidden rounded-[1.1rem] bg-ink-700">
+        <div className="card-foto relative aspect-[3/2] overflow-hidden rounded-[1.1rem] bg-ink-700">
           <picture>
             <source type="image/webp" srcSet={`img/produtos/${p.id}-480.webp 480w, img/produtos/${p.id}.webp 800w`}
               sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" />

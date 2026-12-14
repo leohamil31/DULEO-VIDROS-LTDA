@@ -3,6 +3,7 @@ import { CookieConsent } from './components/CookieConsent';
 import { WhatsAppFab } from './components/Blocks';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { Intro } from './components/Intro';
 import { useAncorasLimpas, useRevealOnScroll } from './lib/motion';
 import type { PageId } from './lib/routes';
 import { Home } from './pages/Home';
@@ -16,6 +17,8 @@ export function App({ page }: { page: PageId }) {
   const Pagina = PAGINAS[page];
   return (
     <>
+      <Intro />
+      <div className="scroll-progresso" aria-hidden="true" />
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
       <Header page={page} />
       <main id="conteudo" tabIndex={-1} className="outline-none">

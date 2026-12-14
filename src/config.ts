@@ -1,6 +1,7 @@
 // Dados da empresa: edite aqui. Tudo no site (páginas, SEO, JSON-LD) lê deste arquivo.
 export const SITE = {
-  url: 'https://leohamil31.github.io/DULEO-VIDROS-LTDA/', // URL pública, com barra no final (canonical, Open Graph, sitemap)
+  // URL pública principal, com barra no final (canonical, Open Graph, sitemap). Na Vercel vem do domínio de produção.
+  url: __SITE_URL__ || 'https://leohamil31.github.io/DULEO-VIDROS-LTDA/',
   nome: 'Duleo Vidros',
   razaoSocial: 'Duleo Vidros Ltda',
   cnpj: '', // ex.: '00.000.000/0001-00' (aparece na política de privacidade e no rodapé quando preenchido)
@@ -38,6 +39,11 @@ export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(en
 export const waLink = (texto = 'Olá! Gostaria de um orçamento na Duleo Vidros.') =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(texto)}`;
 
-/** No GitHub Pages não há servidor: o formulário abre o WhatsApp. No backend Node, grava pela API. */
-export const apiBase = (): string | null =>
-  /github\.io$/.test(location.hostname) || location.protocol === 'file:' ? null : '/api';
+declare const __API__: boolean;
+declare const __SITE_URL__: string;
+
+/**
+ * Formulário: no GitHub Pages e na Vercel (site estático) abre o WhatsApp com o pedido escrito.
+ * Só usa a API quando o site é gerado para o servidor Node (`npm run build:servidor`).
+ */
+export const apiBase = (): string | null => (__API__ ? '/api' : null);

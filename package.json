@@ -6,6 +6,7 @@
   "description": "Site da Duleo Vidros: React + TypeScript + Tailwind, pré-renderizado (SSG) para GitHub Pages",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:servidor": "node scripts/build.mjs --api",
     "typecheck": "tsc --noEmit",
     "start": "node --disable-warning=ExperimentalWarning backend/server.js"
   },
