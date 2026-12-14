@@ -2,21 +2,21 @@ import type { AnchorHTMLAttributes, ReactNode } from 'react';
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   children: ReactNode;
-  variante?: 'primario' | 'vidro' | 'whatsapp';
+  variante?: 'primario' | 'contorno' | 'whatsapp';
   tamanho?: 'md' | 'lg';
 };
 
 const VARIANTES = {
-  primario: 'btn-primario bg-brand-500 text-brand-950 hover:bg-brand-400',
-  vidro: 'glass text-snow hover:border-white/20',
-  whatsapp: 'btn-whatsapp bg-wa text-[#052e16] hover:bg-[#3ee07d]',
+  primario: 'bg-brand-500 text-brand-950 hover:bg-brand-400',
+  contorno: 'border border-white/20 text-snow hover:border-white/40 hover:bg-white/[0.04]',
+  whatsapp: 'bg-wa text-[#052e16] hover:bg-[#3ee07d]',
 };
 
-/** Link com cara de botão. Sobe 2px no hover e "afunda" ao clicar (resposta imediata ao toque). */
+/** Link com cara de botão: tamanho pelo conteúdo, cantos de 10px e resposta imediata ao toque (.btn no CSS). */
 export function Button({ children, variante = 'primario', tamanho = 'md', className = '', ...rest }: Props) {
-  const size = tamanho === 'lg' ? 'min-h-14 px-8 text-base' : 'min-h-12 px-6 text-[0.95rem]';
+  const size = tamanho === 'lg' ? 'h-12 px-4 text-[0.95rem] sm:px-5' : 'h-10 px-4 text-sm';
   return (
-    <a className={`btn inline-flex items-center justify-center gap-2.5 ripple rounded-xl font-semibold ${size} ${VARIANTES[variante]} ${className}`} {...rest}>
+    <a className={`btn inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold ${size} ${VARIANTES[variante]} ${className}`} {...rest}>
       {children}
     </a>
   );

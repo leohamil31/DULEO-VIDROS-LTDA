@@ -1,5 +1,6 @@
-// Abertura animada só na primeira página da visita (roda antes da página aparecer; é externo por causa da CSP).
+// Abertura animada sempre que a pessoa chega ao site (link, WhatsApp, Google, digitando o endereço).
+// Ao navegar entre páginas do próprio site ela não repete. Externo (não inline) por causa da CSP.
 try {
-  if (sessionStorage.getItem('duleo_intro')) document.documentElement.dataset.intro = 'skip';
-  else sessionStorage.setItem('duleo_intro', '1');
-} catch (e) { document.documentElement.dataset.intro = 'skip'; }
+  var r = document.referrer;
+  if (r && new URL(r).origin === location.origin) document.documentElement.dataset.intro = 'skip';
+} catch (e) { /* sem referrer válido: mostra a abertura */ }

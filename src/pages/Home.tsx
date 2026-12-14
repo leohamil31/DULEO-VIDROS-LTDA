@@ -5,7 +5,7 @@ import { Eyebrow, SectionHead, delay } from '../components/Blocks';
 import { Button } from '../components/Button';
 import { Icon, IconTile, type IconName } from '../components/Icon';
 import { MapEmbed } from '../components/MapEmbed';
-import { CountUp, SplitTitle, useParallax } from '../components/Motion';
+import { SplitTitle, useParallax } from '../components/Motion';
 import { ProductGrid } from '../components/ProductCard';
 import { QuoteForm } from '../components/QuoteForm';
 import { HREF } from '../lib/routes';
@@ -13,7 +13,7 @@ import { HREF } from '../lib/routes';
 function Hero() {
   const foto = useParallax<HTMLDivElement>(0.16);
   return (
-    <section aria-labelledby="hero-titulo" className="hero-intro relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 sm:items-center sm:pb-24">
+    <section aria-labelledby="hero-titulo" className="hero-intro relative isolate flex min-h-[100svh] items-end overflow-hidden pb-28 pt-28 sm:items-center sm:pb-24">
       <div className="hero-fade absolute inset-0 -z-20" aria-hidden="true">
         <div ref={foto} className="size-full will-change-transform">
         <picture>
@@ -34,35 +34,12 @@ function Hero() {
           <p className="anim-rise mt-6 max-w-xl text-pretty text-lg leading-relaxed text-silver [animation-delay:calc(var(--intro,0s)+520ms)]">
             Sofisticação que transparece, durabilidade que permanece. Fabricamos, instalamos e damos garantia em tudo o que entregamos.
           </p>
-          <div className="anim-rise mt-9 flex flex-col gap-3 [animation-delay:calc(var(--intro,0s)+620ms)] sm:flex-row">
-            <Button href="#contato" tamanho="lg">Pedir orçamento</Button>
-            <Button href="#produtos" variante="vidro" tamanho="lg">Ver produtos</Button>
+          <div className="anim-rise mt-9 flex flex-wrap items-center gap-2.5 sm:gap-3 [animation-delay:calc(var(--intro,0s)+620ms)]">
+            <Button href="#contato" tamanho="lg">Pedir orçamento <Icon name="arrowRight" size={18} /></Button>
+            <Button href="#produtos" variante="contorno" tamanho="lg">Ver produtos</Button>
           </div>
         </div>
       </div>
-    </section>
-  );
-}
-
-const ANOS = new Date().getFullYear() - Number(SITE.fundacao);
-
-/** Faixa de números logo abaixo do topo; os valores contam ao aparecer. */
-function Numeros() {
-  const itens = [
-    { valor: ANOS, sufixo: '', rotulo: 'anos fabricando sob medida' },
-    { valor: PRODUTOS.length, sufixo: '', rotulo: 'linhas de produtos' },
-    { valor: 100, sufixo: '%', rotulo: 'fabricação própria' },
-  ];
-  return (
-    <section aria-label="A Duleo em números" className="container-x relative z-10 -mt-8 sm:-mt-12">
-      <ul className="glass grid grid-cols-3 divide-x divide-white/[0.08] rounded-3xl py-5 sm:py-7">
-        {itens.map((n, i) => (
-          <li key={n.rotulo} data-reveal style={delay(i * 110)} className="px-2 text-center sm:px-6">
-            <p className="font-display text-3xl font-semibold tracking-tight text-snow sm:text-5xl"><CountUp valor={n.valor} sufixo={n.sufixo} /></p>
-            <p className="mt-1 text-[0.72rem] leading-snug text-mist sm:text-sm">{n.rotulo}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -186,7 +163,6 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Numeros />
       <section id="produtos" aria-labelledby="produtos-titulo" className="pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div className="container-x">
           <SectionHead id="produtos-titulo" eyebrow="Produtos" titulo="O que fabricamos e instalamos">

@@ -10,7 +10,7 @@ export function Logo() {
         <source srcSet="img/logo-mark.webp" type="image/webp" />
         <img src="img/logo-mark.png" alt="" width={52} height={37} className="h-8 w-auto sm:h-9" />
       </picture>
-      <b className="font-display text-lg font-bold tracking-[0.08em] text-brand-400 sm:text-xl">
+      <b className="font-display text-lg font-bold tracking-[0.01em] text-brand-400 sm:text-xl">
         DULEO<span className="ml-1 font-light text-mist">VIDROS</span>
       </b>
     </span>
@@ -119,7 +119,7 @@ export function Header({ page }: { page: PageId }) {
             </a>
           ))}
           <a href={contatoHref(page)} onClick={() => setMenuAberto(false)} style={{ animationDelay: '200ms' }}
-            className="btn btn-primario anim-rise mt-6 inline-flex min-h-13 items-center justify-center ripple rounded-xl bg-brand-500 px-6 font-semibold text-brand-950">
+            className="btn anim-rise mt-6 inline-flex h-12 items-center justify-center rounded-[10px] bg-brand-500 px-6 font-semibold text-brand-950">
             Pedir orçamento
           </a>
         </nav>

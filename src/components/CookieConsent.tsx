@@ -35,11 +35,11 @@ export function CookieConsent() {
       </div>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
         <button type="button" onClick={() => salvarConsentimento(false)}
-          className="min-h-11 ripple rounded-xl border border-white/15 px-5 text-sm font-semibold text-snow hover:bg-white/5">
+          className="min-h-11 btn rounded-[10px] border border-white/15 px-5 text-sm font-semibold text-snow hover:bg-white/5">
           Somente essenciais
         </button>
         <button type="button" onClick={() => salvarConsentimento(true)}
-          className="min-h-11 ripple rounded-xl bg-brand-500 px-5 text-sm font-semibold text-brand-950 hover:bg-brand-400">
+          className="min-h-11 btn rounded-[10px] bg-brand-500 px-5 text-sm font-semibold text-brand-950 hover:bg-brand-400">
           Aceitar todos
         </button>
       </div>

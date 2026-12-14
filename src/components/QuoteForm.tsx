@@ -184,8 +184,8 @@ export function QuoteForm() {
       </p>
 
       <button type="submit" disabled={status?.tipo === 'enviando'} aria-busy={status?.tipo === 'enviando' || undefined}
-        className={`btn ripple relative inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-xl px-6 font-semibold text-brand-950 transition-colors duration-300 disabled:cursor-wait ${
-          status?.tipo === 'ok' ? 'bg-brand-300' : 'btn-primario bg-brand-500 hover:bg-brand-400'}`}>
+        className={`btn relative inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-xl px-6 font-semibold text-brand-950 transition-colors duration-300 disabled:cursor-wait ${
+          status?.tipo === 'ok' ? 'bg-brand-300' : 'bg-brand-500 hover:bg-brand-400'}`}>
         {status?.tipo === 'enviando' ? <><span className="spinner" aria-hidden="true" /> Enviando…</>
           : status?.tipo === 'ok' ? <><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="check-desenha" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Pronto</>
           : 'Solicitar contato'}

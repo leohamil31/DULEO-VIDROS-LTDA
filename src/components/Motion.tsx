@@ -34,33 +34,6 @@ export function SplitTitle({ as: Tag = 'h2', partes, className = '', id, aoCarre
   );
 }
 
-/** Número que conta de 0 até o valor quando aparece na tela. O HTML já vem com o valor final (SEO e sem JS). */
-export function CountUp({ valor, sufixo = '', duracao = 1400 }: { valor: number; sufixo?: string; duracao?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return; // já visível ao abrir: não "volta" para 0
-    el.textContent = `0${sufixo}`;
-    let raf = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const passo = (agora: number) => {
-        const t = Math.min(1, (agora - t0) / duracao);
-        const eased = 1 - Math.pow(1 - t, 4);
-        el.textContent = `${Math.round(valor * eased)}${sufixo}`;
-        if (t < 1) raf = requestAnimationFrame(passo);
-      };
-      raf = requestAnimationFrame(passo);
-    }, { threshold: 0.6 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [valor, sufixo, duracao]);
-  return <span ref={ref} className="tabular-nums">{valor}{sufixo}</span>;
-}
-
 /** Parallax sutil da foto do topo: move só enquanto a seção está na tela. */
 export function useParallax<T extends HTMLElement>(fator = 0.18) {
   const ref = useRef<T>(null);

@@ -49,25 +49,3 @@ export function useAncorasLimpas() {
   }, []);
 }
 
-/**
- * Efeito ao clicar/tocar: uma onda sai do ponto do toque em botões e cartões (.ripple).
- * Um único listener para a página; a onda se remove sozinha. Desligado com "reduzir movimento".
- */
-export function useOndaAoClicar() {
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const onDown = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.<HTMLElement>('.ripple');
-      if (!el || (el as HTMLButtonElement).disabled) return;
-      const r = el.getBoundingClientRect();
-      const d = Math.hypot(r.width, r.height) * 2;
-      const onda = document.createElement('span');
-      onda.className = 'ripple-onda';
-      onda.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-      el.appendChild(onda);
-      onda.addEventListener('animationend', () => onda.remove(), { once: true });
-    };
-    document.addEventListener('pointerdown', onDown, { passive: true });
-    return () => document.removeEventListener('pointerdown', onDown);
-  }, []);
-}

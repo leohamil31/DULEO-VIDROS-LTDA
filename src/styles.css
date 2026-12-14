@@ -108,12 +108,14 @@
   .card-lift:hover { translate: 0 -4px; border-color: rgb(98 187 142 / 0.28); box-shadow: 0 22px 50px -28px rgb(0 0 0 / 0.9); }
   .card-lift:active { translate: 0 -1px; transition-duration: 0.12s; }
 
-  /* ---------- Botões: realce no hover, "afunda" ao clicar ---------- */
-  .btn { position: relative; isolation: isolate; overflow: hidden; transition: background-color 0.3s, box-shadow 0.4s var(--ease-out-expo), translate 0.4s var(--ease-out-expo), scale 0.12s; }
-  .btn:hover { translate: 0 -2px; }
-  .btn:active { translate: 0 0; scale: 0.97; }
-  .btn-primario:hover { box-shadow: 0 14px 34px -14px rgb(79 165 121 / 0.75); }
-  .btn-whatsapp:hover { box-shadow: 0 14px 34px -14px rgb(37 211 102 / 0.6); }
+  /* ---------- Botões e cartões: resposta ao toque ----------
+     Ao pressionar: afunda 3% e escurece um pouco, na hora (80 ms). Ao soltar: volta com uma pequena mola.
+     Funciona no iPhone (o entry-client registra um ouvinte de toque, exigido pelo Safari para :active). */
+  .btn { position: relative; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: background-color 0.2s, border-color 0.2s, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s; }
+  .btn:active { scale: 0.97; filter: brightness(0.9); transition-duration: 0.08s; }
+  .card-lift { -webkit-tap-highlight-color: transparent; }
+  .card-lift:active { scale: 0.985; transition: scale 0.08s; }
 
   /* ---------- Redes sociais nas cores originais ---------- */
   .social-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); color: #fff; }
@@ -146,35 +148,9 @@
 
   .hero-fade { mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
 
-  /* ---------- Brilho que atravessa o botão principal no hover ---------- */
-  .btn-primario { overflow: hidden; }
-  .btn-primario::after {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
-    transform: translate3d(-110%, 0, 0);
-  }
-  .btn-primario:hover::after { transform: translate3d(110%, 0, 0); transition: transform 0.75s var(--ease-out-expo); }
-
-  /* ---------- Etapas empilhadas: cada cartão gruda no topo e o próximo cobre o anterior ---------- */
-  .stack-card { position: sticky; top: calc(6rem + var(--i, 0) * 1.25rem); }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .stack-card > div { animation: stack-afasta linear both; animation-timeline: view(); animation-range: exit-crossing 0% exit-crossing 100%; }
-    }
-  }
-
   /* ---------- Ícones: quadro com fundo suave e ícone duotone ---------- */
   .ico-tile { background: linear-gradient(160deg, rgb(98 187 142 / 0.2), rgb(98 187 142 / 0.06)); box-shadow: inset 0 0 0 1px rgb(147 219 180 / 0.18); }
   .ico-duo > :first-child { fill: currentColor; fill-opacity: 0.18; }
-
-  /* ---------- Efeito ao clicar: onda que nasce do ponto do toque ---------- */
-  .ripple { position: relative; overflow: hidden; isolation: isolate; }
-  .ripple-onda {
-    position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; /* atrás do texto, acima do fundo */
-    background: currentColor; opacity: 0.28; transform: scale(0);
-    animation: onda 0.6s var(--ease-out-expo) forwards;
-  }
-  .card-lift .ripple-onda { background: var(--color-brand-300); opacity: 0.16; }
 
   /* ---------- Formulário ---------- */
   .campo-erro { animation: treme 0.42s var(--ease-out-expo); }
@@ -204,13 +180,14 @@
     background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.75), transparent);
     transform: translate3d(-140%, 0, 0) skewX(-18deg); animation: intro-reflexo 0.9s var(--ease-out-expo) 0.35s forwards;
   }
-  .intro-nome { display: flex; gap: 0.55em; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 0.18em; color: var(--color-brand-400); }
+  .intro-nome { display: flex; gap: 0.3em; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 0.02em; color: var(--color-brand-400); }
   .intro-nome b { font-weight: 700; }
   .intro-nome-2 { font-weight: 400; color: var(--color-mist); }
   .intro-nome span span, .intro-nome b span { display: inline-block; animation: intro-letra 0.6s var(--ease-out-expo) both; }
   .intro-linha { display: block; width: 9rem; height: 1px; background: linear-gradient(90deg, transparent, var(--color-brand-400), transparent); transform-origin: center; animation: intro-linha 0.9s var(--ease-out-expo) 0.4s both; }
 
 }
+@keyframes intro-esmaece { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-sai { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 @keyframes intro-conteudo-sai { to { opacity: 0; transform: translate3d(0, -14px, 0); } }
 @keyframes intro-logo { from { opacity: 0; transform: scale(0.82); filter: blur(6px); } }
@@ -256,11 +233,19 @@
 @keyframes treme { 0%, 100% { translate: 0; } 20% { translate: -6px; } 40% { translate: 5px; } 60% { translate: -3px; } 80% { translate: 2px; } }
 @keyframes destaque { 0% { box-shadow: 0 0 0 0 rgb(98 187 142 / 0.55); } 100% { box-shadow: 0 0 0 18px rgb(98 187 142 / 0); } }
 @keyframes gira { to { rotate: 360deg; } }
-@keyframes onda { to { transform: scale(1); opacity: 0; } }
 @keyframes desenha { to { stroke-dashoffset: 0; } }
 @keyframes ring { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html:not([data-intro="skip"]) .intro {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+    background: var(--color-ink-950); animation: intro-esmaece 0.5s ease 0.9s forwards !important;
+  }
+  .intro-conteudo { display: grid; justify-items: center; gap: 1.1rem; }
+  .intro-logo img { display: block; width: 5.5rem; height: auto; }
+  .intro-nome { display: flex; gap: 0.3em; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 0.02em; color: var(--color-brand-400); }
+  .intro-nome b { font-weight: 700; } .intro-nome-2 { font-weight: 400; color: var(--color-mist); }
+  .intro-linha { display: none; }
+  :where(*:not(.intro)), :where(*:not(.intro))::before, :where(*:not(.intro))::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

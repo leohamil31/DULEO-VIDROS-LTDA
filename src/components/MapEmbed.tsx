@@ -26,7 +26,7 @@ export function MapEmbed() {
         <p className="text-sm text-silver">O mapa é fornecido pelo Google e pode usar cookies. Ele só carrega com a sua permissão.</p>
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
           <button type="button" onClick={() => salvarConsentimento(true)}
-            className="min-h-11 ripple rounded-xl bg-brand-500 px-5 text-sm font-semibold text-brand-950 hover:bg-brand-400">
+            className="min-h-11 btn rounded-[10px] bg-brand-500 px-5 text-sm font-semibold text-brand-950 hover:bg-brand-400">
             Carregar mapa
           </button>
           <a href={mapsBusca} target="_blank" rel="noopener noreferrer"
